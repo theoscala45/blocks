@@ -196,7 +196,7 @@ function render(){
       list.appendChild(li);
     });
     const m = MENU[day.k];
-    if (m) {
+    if (m && day.k < todayKey) { // lunch menu only shown for past days
       $("lunchBtn").hidden = false;
       $("sheetTitle").textContent = "Lunch · " + fmt(day.k, {weekday:"long", month:"short", day:"numeric"});
       $("lunch").innerHTML = m.map(([n,t], j) => `<div class="mi" style="--i:${j}"><span>${n}</span>${t ? `<span class="diet">${t}</span>` : ""}</div>`).join("");
